@@ -1,0 +1,88 @@
+{
+ "texture": "Textures/YM_2C_Kit.png",
+ "size": [
+  2048,
+  2048
+ ],
+ "px_per_m": 1024,
+ "signs_y": 800,
+ "strips": {
+  "paint_green": {
+   "px_rows": [
+    0,
+    96
+   ],
+   "height_m": 0.0938,
+   "use": "새봄약국 초록 판",
+   "v_min": 0.95557,
+   "v_max": 0.99756,
+   "u_tile_m": 2.0
+  },
+  "paint_blue": {
+   "px_rows": [
+    96,
+    192
+   ],
+   "height_m": 0.0938,
+   "use": "한빛증권 파란 판",
+   "v_min": 0.90869,
+   "v_max": 0.95068,
+   "u_tile_m": 2.0
+  },
+  "paint_violet": {
+   "px_rows": [
+    192,
+    288
+   ],
+   "height_m": 0.0938,
+   "use": "6번·10번 보라 기둥",
+   "v_min": 0.86182,
+   "v_max": 0.90381,
+   "u_tile_m": 2.0
+  },
+  "paint_indigo": {
+   "px_rows": [
+    288,
+    384
+   ],
+   "height_m": 0.0938,
+   "use": "시계탑 몸통",
+   "v_min": 0.81494,
+   "v_max": 0.85693,
+   "u_tile_m": 2.0
+  },
+  "roof_violet": {
+   "px_rows": [
+    384,
+    496
+   ],
+   "height_m": 0.1094,
+   "use": "시계탑 지붕 판. 위아래가 이음 돋을선",
+   "v_min": 0.76025,
+   "v_max": 0.81006,
+   "u_tile_m": 2.0
+  },
+  "plaster_white": {
+   "px_rows": [
+    496,
+    672
+   ],
+   "height_m": 0.1719,
+   "use": "흰 미장 벽. 이음새 없음",
+   "v_min": 0.67432,
+   "v_max": 0.75537,
+   "u_tile_m": 2.0
+  },
+  "cloth_green": {
+   "px_rows": [
+    672,
+    800
+   ],
+   "height_m": 0.125,
+   "use": "약국 차양 천",
+   "v_min": 0.61182,
+   "v_max": 0.66943,
+   "u_tile_m": 2.0
+  }
+ }
+}

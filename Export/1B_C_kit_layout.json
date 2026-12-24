@@ -1,0 +1,221 @@
+{
+ "texture": "Textures/YM_C_Kit.png",
+ "size": [
+  2048,
+  4096
+ ],
+ "px_per_m": 1024,
+ "signs_y": 2560,
+ "train_y": 3584,
+ "strips": {
+  "paint_yellow": {
+   "px_rows": [
+    0,
+    128
+   ],
+   "height_m": 0.125,
+   "use": "모모마트 노란 판",
+   "v_min": 0.97021,
+   "v_max": 0.99854,
+   "u_tile_m": 2.0
+  },
+  "paint_red": {
+   "px_rows": [
+    128,
+    256
+   ],
+   "height_m": 0.125,
+   "use": "9번 건물 붉은 틀",
+   "v_min": 0.93896,
+   "v_max": 0.96729,
+   "u_tile_m": 2.0
+  },
+  "paint_purple": {
+   "px_rows": [
+    256,
+    352
+   ],
+   "height_m": 0.0938,
+   "use": "고가 보라 띠",
+   "v_min": 0.91553,
+   "v_max": 0.93604,
+   "u_tile_m": 2.0
+  },
+  "paint_orange": {
+   "px_rows": [
+    352,
+    448
+   ],
+   "height_m": 0.0938,
+   "use": "열차 주황 띠",
+   "v_min": 0.89209,
+   "v_max": 0.9126,
+   "u_tile_m": 2.0
+  },
+  "paint_slate": {
+   "px_rows": [
+    448,
+    640
+   ],
+   "height_m": 0.1875,
+   "use": "고가 거더, 회청색 창틀",
+   "v_min": 0.84521,
+   "v_max": 0.88916,
+   "u_tile_m": 2.0
+  },
+  "cloth_mint": {
+   "px_rows": [
+    640,
+    768
+   ],
+   "height_m": 0.125,
+   "use": "차양 천 한 폭(0.25m). u=처진 방향",
+   "v_min": 0.81396,
+   "v_max": 0.84229,
+   "u_tile_m": 2.0
+  },
+  "cloth_coral": {
+   "px_rows": [
+    768,
+    896
+   ],
+   "height_m": 0.125,
+   "use": "차양 천 한 폭(0.25m). u=처진 방향",
+   "v_min": 0.78271,
+   "v_max": 0.81104,
+   "u_tile_m": 2.0
+  },
+  "cloth_yellow": {
+   "px_rows": [
+    896,
+    1024
+   ],
+   "height_m": 0.125,
+   "use": "차양 천 한 폭(0.25m). u=처진 방향",
+   "v_min": 0.75146,
+   "v_max": 0.77979,
+   "u_tile_m": 2.0
+  },
+  "cloth_cream": {
+   "px_rows": [
+    1024,
+    1152
+   ],
+   "height_m": 0.125,
+   "use": "차양 천 한 폭(0.25m). u=처진 방향",
+   "v_min": 0.72021,
+   "v_max": 0.74854,
+   "u_tile_m": 2.0
+  },
+  "wall_cream": {
+   "px_rows": [
+    1152,
+    1344
+   ],
+   "height_m": 0.1875,
+   "use": "실내 벽 널판(세로로 세움)",
+   "v_min": 0.67334,
+   "v_max": 0.71729,
+   "u_tile_m": 2.0
+  },
+  "wall_sage": {
+   "px_rows": [
+    1344,
+    1536
+   ],
+   "height_m": 0.1875,
+   "use": "실내 벽 널판 연녹색",
+   "v_min": 0.62646,
+   "v_max": 0.67041,
+   "u_tile_m": 2.0
+  },
+  "shelf_wood": {
+   "px_rows": [
+    1536,
+    1664
+   ],
+   "height_m": 0.125,
+   "use": "실내 선반",
+   "v_min": 0.59521,
+   "v_max": 0.62354,
+   "u_tile_m": 2.0
+  },
+  "shelf_dark": {
+   "px_rows": [
+    1664,
+    1792
+   ],
+   "height_m": 0.125,
+   "use": "실내 선반 옆판, 책장",
+   "v_min": 0.56396,
+   "v_max": 0.59229,
+   "u_tile_m": 2.0
+  },
+  "in_char": {
+   "px_rows": [
+    1792,
+    1888
+   ],
+   "height_m": 0.0938,
+   "use": "기계, 조명 갓",
+   "v_min": 0.54053,
+   "v_max": 0.56104,
+   "u_tile_m": 2.0
+  },
+  "in_white": {
+   "px_rows": [
+    1888,
+    1984
+   ],
+   "height_m": 0.0938,
+   "use": "도자기, 접시",
+   "v_min": 0.51709,
+   "v_max": 0.5376,
+   "u_tile_m": 2.0
+  },
+  "in_mint": {
+   "px_rows": [
+    1984,
+    2048
+   ],
+   "height_m": 0.0625,
+   "use": "컵, 갓",
+   "v_min": 0.50146,
+   "v_max": 0.51416,
+   "u_tile_m": 2.0
+  },
+  "in_terra": {
+   "px_rows": [
+    2048,
+    2112
+   ],
+   "height_m": 0.0625,
+   "use": "화분, 컵",
+   "v_min": 0.48584,
+   "v_max": 0.49854,
+   "u_tile_m": 2.0
+  },
+  "books_a": {
+   "px_rows": [
+    2112,
+    2336
+   ],
+   "height_m": 0.2188,
+   "use": "책등 0.22m 높이. 책은 띠 높이를 꽉 채운다",
+   "v_min": 0.43115,
+   "v_max": 0.48291,
+   "u_tile_m": 2.0
+  },
+  "books_b": {
+   "px_rows": [
+    2336,
+    2560
+   ],
+   "height_m": 0.2188,
+   "use": "책등 0.22m 높이. 책은 띠 높이를 꽉 채운다",
+   "v_min": 0.37646,
+   "v_max": 0.42822,
+   "u_tile_m": 2.0
+  }
+ }
+}

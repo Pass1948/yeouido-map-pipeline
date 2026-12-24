@@ -1,0 +1,4 @@
+__pycache__/
+Inputs/
+Pipeline/Gen/*
+!Pipeline/Gen/views_*.txt

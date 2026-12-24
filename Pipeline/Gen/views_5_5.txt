@@ -1,0 +1,6 @@
+street 8 41.7 40
+path -14 58 40
+bridge -33 1 40
+plaza 20 -22 40
+west -45 -6 40
+all 0 0 130

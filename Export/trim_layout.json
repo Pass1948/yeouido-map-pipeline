@@ -1,0 +1,863 @@
+{
+ "about": "UV 원점은 왼쪽 아래(Unity, Blender 공통). u는 2m마다 반복. 띠 안에서는 v_min~v_max만 쓴다(이웃 띠 번짐 방지로 위아래 8px 제외).",
+ "how": [
+  "면의 긴 방향을 u, 짧은 방향을 v에 놓는다. v_max 쪽이 실제 위쪽이다.",
+  "면 폭이 띠 높이의 45% 이상이면 v 전체에 맞추고 u도 같은 비율로 늘린다(밀도 1~2.2배).",
+  "그보다 좁은 면은 배율 1로 두고 v_max부터 아래로 필요한 만큼만 쓴다.",
+  "물체마다 u 시작점을 다르게 준다. 이음새가 있는 띠는 seam_every_m의 배수에 맞춘다.",
+  "tintable 띠는 재질의 _BaseColor로 물들인다. 정점 색은 R 차폐, G 외곽선, B 잎으로 고정이다."
+ ],
+ "nmr": "R,G 노멀(+Y), B 금속, A 거칠기. sRGB 끔.",
+ "sheets": {
+  "YM_TrimA": {
+   "texture": "Textures/YM_TrimA.png",
+   "nmr": "Textures/YM_TrimA_NMR.png",
+   "size": 2048,
+   "px_per_m": 1024,
+   "u_tile_m": 2.0,
+   "strips": [
+    {
+     "name": "paint_panel_neutral",
+     "v_min": 0.84766,
+     "v_max": 0.99609,
+     "px_rows": [
+      0,
+      320
+     ],
+     "height_m": 0.2969,
+     "metal": 0,
+     "roughness": 0.42,
+     "tintable": true,
+     "seam_every_m": 0.5,
+     "use": "판금 패널, 분전함, 간판 틀. 재질 색으로 물들인다"
+    },
+    {
+     "name": "paint_plain_neutral",
+     "v_min": 0.75391,
+     "v_max": 0.83984,
+     "px_rows": [
+      320,
+      512
+     ],
+     "height_m": 0.1719,
+     "metal": 0,
+     "roughness": 0.42,
+     "tintable": true,
+     "seam_every_m": null,
+     "use": "기둥, 각관, 창틀. 재질 색으로 물들인다"
+    },
+    {
+     "name": "paint_panel_mint",
+     "v_min": 0.62891,
+     "v_max": 0.74609,
+     "px_rows": [
+      512,
+      768
+     ],
+     "height_m": 0.2344,
+     "metal": 0,
+     "roughness": 0.42,
+     "tintable": false,
+     "seam_every_m": 1.0,
+     "use": "민트 상점 하부 판, 문 아래 판"
+    },
+    {
+     "name": "paint_plain_mint",
+     "v_min": 0.56641,
+     "v_max": 0.62109,
+     "px_rows": [
+      768,
+      896
+     ],
+     "height_m": 0.1094,
+     "metal": 0,
+     "roughness": 0.42,
+     "tintable": false,
+     "seam_every_m": null,
+     "use": "민트 문틀, 창살"
+    },
+    {
+     "name": "paint_panel_navy",
+     "v_min": 0.44141,
+     "v_max": 0.55859,
+     "px_rows": [
+      896,
+      1152
+     ],
+     "height_m": 0.2344,
+     "metal": 0,
+     "roughness": 0.42,
+     "tintable": false,
+     "seam_every_m": 1.0,
+     "use": "네이비 상점 하부 판, 가로등 받침"
+    },
+    {
+     "name": "paint_plain_navy",
+     "v_min": 0.37891,
+     "v_max": 0.43359,
+     "px_rows": [
+      1152,
+      1280
+     ],
+     "height_m": 0.1094,
+     "metal": 0,
+     "roughness": 0.42,
+     "tintable": false,
+     "seam_every_m": null,
+     "use": "네이비 기둥, 벤치 다리, 볼라드"
+    },
+    {
+     "name": "metal_brushed",
+     "v_min": 0.28516,
+     "v_max": 0.37109,
+     "px_rows": [
+      1280,
+      1472
+     ],
+     "height_m": 0.1719,
+     "metal": 1,
+     "roughness": 0.34,
+     "tintable": false,
+     "seam_every_m": null,
+     "use": "손잡이 판, 문지방, 경첩, 난간"
+    },
+    {
+     "name": "metal_vent",
+     "v_min": 0.22266,
+     "v_max": 0.27734,
+     "px_rows": [
+      1472,
+      1600
+     ],
+     "height_m": 0.1094,
+     "metal": 0.6,
+     "roughness": 0.45,
+     "tintable": false,
+     "seam_every_m": null,
+     "use": "환기구, 실외기, 배수 그릴 옆면"
+    },
+    {
+     "name": "metal_brass",
+     "v_min": 0.17578,
+     "v_max": 0.21484,
+     "px_rows": [
+      1600,
+      1696
+     ],
+     "height_m": 0.0781,
+     "metal": 1,
+     "roughness": 0.3,
+     "tintable": false,
+     "seam_every_m": null,
+     "use": "문 손잡이, 종, 장식"
+    },
+    {
+     "name": "bolts",
+     "v_min": 0.11328,
+     "v_max": 0.16797,
+     "px_rows": [
+      1696,
+      1824
+     ],
+     "height_m": 0.1094,
+     "metal": 1,
+     "roughness": 0.34,
+     "tintable": false,
+     "seam_every_m": null,
+     "use": "볼트, 나사, 리벳 머리 (128px 정사각 16칸, 지름은 칸의 약 60%)",
+     "cells": 16,
+     "cell_px": 128,
+     "cell_names": [
+      "hex_steel",
+      "slot_steel",
+      "cross_steel",
+      "socket_dark",
+      "hex_brass",
+      "slot_brass",
+      "rivet_steel",
+      "cap_mint",
+      "cap_navy",
+      "hex_dark",
+      "cross_brass",
+      "rivet_brass",
+      "cap_white",
+      "cap_orange",
+      "socket_steel",
+      "hex_small"
+     ]
+    },
+    {
+     "name": "plastic_cream",
+     "v_min": 0.06641,
+     "v_max": 0.10547,
+     "px_rows": [
+      1824,
+      1920
+     ],
+     "height_m": 0.0781,
+     "metal": 0,
+     "roughness": 0.36,
+     "tintable": false,
+     "seam_every_m": null,
+     "use": "안내판 테두리, 스위치, 전등 갓"
+    },
+    {
+     "name": "rubber_ribbed",
+     "v_min": 0.00391,
+     "v_max": 0.05859,
+     "px_rows": [
+      1920,
+      2048
+     ],
+     "height_m": 0.1094,
+     "metal": 0,
+     "roughness": 0.85,
+     "tintable": false,
+     "seam_every_m": null,
+     "use": "발판, 문 아래 고무, 타이어, 미끄럼 방지"
+    }
+   ]
+  },
+  "YM_TrimB": {
+   "texture": "Textures/YM_TrimB.png",
+   "nmr": "Textures/YM_TrimB_NMR.png",
+   "size": 2048,
+   "px_per_m": 1024,
+   "u_tile_m": 2.0,
+   "strips": [
+    {
+     "name": "granite_cap",
+     "v_min": 0.87891,
+     "v_max": 0.99609,
+     "px_rows": [
+      0,
+      256
+     ],
+     "height_m": 0.2344,
+     "metal": 0,
+     "roughness": 0.7,
+     "tintable": false,
+     "seam_every_m": 0.5,
+     "use": "화단·계단의 돌 모자, 벤치 상판. 이음새 0.5m"
+    },
+    {
+     "name": "granite_face",
+     "v_min": 0.69141,
+     "v_max": 0.87109,
+     "px_rows": [
+      256,
+      640
+     ],
+     "height_m": 0.3594,
+     "metal": 0,
+     "roughness": 0.75,
+     "tintable": false,
+     "seam_every_m": 1.0,
+     "use": "화단 옆면, 계단 앞면, 건물 하부. 아래쪽에 물때가 있으니 위아래를 지킨다"
+    },
+    {
+     "name": "concrete_plain",
+     "v_min": 0.53516,
+     "v_max": 0.68359,
+     "px_rows": [
+      640,
+      960
+     ],
+     "height_m": 0.2969,
+     "metal": 0,
+     "roughness": 0.82,
+     "tintable": false,
+     "seam_every_m": 1.0,
+     "use": "벽, 받침, 넓은 콘크리트. 거푸집 이음새 1m"
+    },
+    {
+     "name": "concrete_edge",
+     "v_min": 0.47266,
+     "v_max": 0.52734,
+     "px_rows": [
+      960,
+      1088
+     ],
+     "height_m": 0.1094,
+     "metal": 0,
+     "roughness": 0.8,
+     "tintable": false,
+     "seam_every_m": null,
+     "use": "얇은 단면, 계단코, 화단 안쪽 턱"
+    },
+    {
+     "name": "wood_planks",
+     "v_min": 0.34766,
+     "v_max": 0.46484,
+     "px_rows": [
+      1088,
+      1344
+     ],
+     "height_m": 0.2344,
+     "metal": 0,
+     "roughness": 0.6,
+     "tintable": false,
+     "seam_every_m": null,
+     "use": "벤치, 데크, 나무 상자. 판 2장(각 12.5cm)"
+    },
+    {
+     "name": "wood_frame",
+     "v_min": 0.25391,
+     "v_max": 0.33984,
+     "px_rows": [
+      1344,
+      1536
+     ],
+     "height_m": 0.1719,
+     "metal": 0,
+     "roughness": 0.55,
+     "tintable": false,
+     "seam_every_m": null,
+     "use": "나무 문틀, 문짝 살, 액자 틀"
+    },
+    {
+     "name": "wood_painted_neutral",
+     "v_min": 0.19141,
+     "v_max": 0.24609,
+     "px_rows": [
+      1536,
+      1664
+     ],
+     "height_m": 0.1094,
+     "metal": 0,
+     "roughness": 0.6,
+     "tintable": true,
+     "seam_every_m": null,
+     "use": "칠한 목재. 재질 색으로 물들인다"
+    },
+    {
+     "name": "brick",
+     "v_min": 0.00391,
+     "v_max": 0.18359,
+     "px_rows": [
+      1664,
+      2048
+     ],
+     "height_m": 0.3594,
+     "metal": 0,
+     "roughness": 0.8,
+     "tintable": false,
+     "seam_every_m": null,
+     "use": "벽돌 벽, 화단. 6단, 한 단 6.25cm, 길이 0.2m. 세로로도 이어 붙일 수 있다(v 전체 사용)",
+     "full_v": true
+    }
+   ]
+  }
+ },
+ "decals": {
+  "texture": "Textures/YM_GroundDecal_V2.png",
+  "size": 2048,
+  "note": "uv=[u0,v0,u1,v1]. 불투명(맨홀, 빗물받이)은 재질 YM_GroundDecal_V2, 나머지는 YM_GroundDecal_V2_Soft",
+  "cells": {
+   "manhole": {
+    "px": [
+     0,
+     0,
+     768,
+     768
+    ],
+    "uv": [
+     0.0,
+     0.625,
+     0.375,
+     1.0
+    ],
+    "size_m": [
+     0.74,
+     0.74
+    ]
+   },
+   "drain": {
+    "px": [
+     800,
+     0,
+     640,
+     384
+    ],
+    "uv": [
+     0.390625,
+     0.8125,
+     0.703125,
+     1.0
+    ],
+    "size_m": [
+     0.625,
+     0.375
+    ]
+   },
+   "petals_scatter": {
+    "px": [
+     0,
+     1024,
+     1024,
+     1024
+    ],
+    "uv": [
+     0.0,
+     0.0,
+     0.5,
+     0.5
+    ],
+    "size_m": [
+     1.5,
+     1.5
+    ]
+   },
+   "petals_pile": {
+    "px": [
+     1024,
+     1024,
+     512,
+     512
+    ],
+    "uv": [
+     0.5,
+     0.25,
+     0.75,
+     0.5
+    ],
+    "size_m": [
+     0.75,
+     0.75
+    ]
+   },
+   "petals_drift": {
+    "px": [
+     1024,
+     1536,
+     1024,
+     192
+    ],
+    "uv": [
+     0.5,
+     0.15625,
+     1.0,
+     0.25
+    ],
+    "size_m": [
+     1.5,
+     0.281
+    ]
+   },
+   "stain_damp": {
+    "px": [
+     1536,
+     1024,
+     512,
+     512
+    ],
+    "uv": [
+     0.75,
+     0.25,
+     1.0,
+     0.5
+    ],
+    "size_m": [
+     1.2,
+     1.2
+    ]
+   },
+   "stain_light": {
+    "px": [
+     1440,
+     0,
+     512,
+     512
+    ],
+    "uv": [
+     0.703125,
+     0.75,
+     0.953125,
+     1.0
+    ],
+    "size_m": [
+     1.2,
+     1.2
+    ]
+   },
+   "stain_oil": {
+    "px": [
+     800,
+     400,
+     512,
+     512
+    ],
+    "uv": [
+     0.390625,
+     0.5546875,
+     0.640625,
+     0.8046875
+    ],
+    "size_m": [
+     1.2,
+     1.2
+    ]
+   },
+   "crack": {
+    "px": [
+     1024,
+     1760,
+     1024,
+     128
+    ],
+    "uv": [
+     0.5,
+     0.078125,
+     1.0,
+     0.140625
+    ],
+    "size_m": [
+     1.5,
+     0.188
+    ]
+   },
+   "line_white": {
+    "px": [
+     1024,
+     1888,
+     1024,
+     80
+    ],
+    "uv": [
+     0.5,
+     0.0390625,
+     1.0,
+     0.078125
+    ],
+    "size_m": [
+     2.0,
+     0.156
+    ]
+   },
+   "line_yellow": {
+    "px": [
+     1024,
+     1968,
+     1024,
+     80
+    ],
+    "uv": [
+     0.5,
+     0.0,
+     1.0,
+     0.0390625
+    ],
+    "size_m": [
+     2.0,
+     0.156
+    ]
+   }
+  }
+ },
+ "ground": {
+  "YM_Road_V2": {
+   "tile_m": 4,
+   "px_per_m": 512
+  },
+  "YM_Walk_V2": {
+   "tile_m": 4,
+   "px_per_m": 512,
+   "cell": "벽돌 0.4x0.2m, 10x20칸, 홀수 줄은 0.2m 밀림"
+  },
+  "YM_Plaza_V2": {
+   "tile_m": 3,
+   "px_per_m": 683,
+   "cell": "판석 0.75m, 4x4칸"
+  },
+  "YM_Tactile_V2": {
+   "tile_m": 1.2,
+   "px_per_m": 853,
+   "cell": "0.3m, 4x4칸. 위 2줄 점형, 아래 2줄 선형"
+  },
+  "YM_Curb_V2": {
+   "tile_m": 4,
+   "px_per_m": 512,
+   "rows": {
+    "curb": [
+     0.525,
+     0.985
+    ],
+    "gutter_concrete": [
+     0.02,
+     0.48
+    ]
+   },
+   "cell": "연석 이음새 1m"
+  }
+ },
+ "foliage": {
+  "YM_Blossom_V2": {
+   "cluster": [
+    [
+     0.0,
+     0.75,
+     0.25,
+     1.0
+    ],
+    [
+     0.25,
+     0.75,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.75,
+     0.75,
+     1.0
+    ],
+    [
+     0.75,
+     0.75,
+     1.0,
+     1.0
+    ],
+    [
+     0.0,
+     0.5,
+     0.25,
+     0.75
+    ],
+    [
+     0.25,
+     0.5,
+     0.5,
+     0.75
+    ],
+    [
+     0.5,
+     0.5,
+     0.75,
+     0.75
+    ],
+    [
+     0.75,
+     0.5,
+     1.0,
+     0.75
+    ]
+   ],
+   "core_fill": [
+    0.0,
+    0.0,
+    0.5,
+    0.5
+   ],
+   "sprig": [
+    [
+     0.5,
+     0.375,
+     0.625,
+     0.5
+    ],
+    [
+     0.625,
+     0.375,
+     0.75,
+     0.5
+    ],
+    [
+     0.75,
+     0.375,
+     0.875,
+     0.5
+    ],
+    [
+     0.875,
+     0.375,
+     1.0,
+     0.5
+    ],
+    [
+     0.5,
+     0.25,
+     0.625,
+     0.375
+    ],
+    [
+     0.625,
+     0.25,
+     0.75,
+     0.375
+    ],
+    [
+     0.75,
+     0.25,
+     0.875,
+     0.375
+    ],
+    [
+     0.875,
+     0.25,
+     1.0,
+     0.375
+    ],
+    [
+     0.5,
+     0.125,
+     0.625,
+     0.25
+    ],
+    [
+     0.625,
+     0.125,
+     0.75,
+     0.25
+    ],
+    [
+     0.75,
+     0.125,
+     0.875,
+     0.25
+    ],
+    [
+     0.875,
+     0.125,
+     1.0,
+     0.25
+    ],
+    [
+     0.5,
+     0.0,
+     0.625,
+     0.125
+    ],
+    [
+     0.625,
+     0.0,
+     0.75,
+     0.125
+    ],
+    [
+     0.75,
+     0.0,
+     0.875,
+     0.125
+    ],
+    [
+     0.875,
+     0.0,
+     1.0,
+     0.125
+    ]
+   ]
+  },
+  "YM_Plants_V2": {
+   "leaf_small": [
+    0.0,
+    0.75,
+    0.25,
+    1.0
+   ],
+   "leaf_blue": [
+    0.25,
+    0.75,
+    0.5,
+    1.0
+   ],
+   "rosette_blue": [
+    0.5,
+    0.75,
+    0.75,
+    1.0
+   ],
+   "rosette_lime": [
+    0.75,
+    0.75,
+    1.0,
+    1.0
+   ],
+   "flowers": {
+    "white": [
+     0.0,
+     0.5,
+     0.25,
+     0.75
+    ],
+    "pink": [
+     0.25,
+     0.5,
+     0.5,
+     0.75
+    ],
+    "yellow": [
+     0.5,
+     0.5,
+     0.75,
+     0.75
+    ],
+    "violet": [
+     0.75,
+     0.5,
+     1.0,
+     0.75
+    ]
+   },
+   "blade": [
+    [
+     0.0,
+     0.0,
+     0.125,
+     0.5
+    ],
+    [
+     0.125,
+     0.0,
+     0.25,
+     0.5
+    ],
+    [
+     0.25,
+     0.0,
+     0.375,
+     0.5
+    ],
+    [
+     0.375,
+     0.0,
+     0.5,
+     0.5
+    ]
+   ],
+   "tulip": {
+    "pink": [
+     0.5,
+     0.375,
+     0.625,
+     0.5
+    ],
+    "white": [
+     0.625,
+     0.375,
+     0.75,
+     0.5
+    ],
+    "orange": [
+     0.75,
+     0.375,
+     0.875,
+     0.5
+    ],
+    "violet": [
+     0.875,
+     0.375,
+     1.0,
+     0.5
+    ]
+   },
+   "leaf_fill": [
+    0.5,
+    0.125,
+    0.75,
+    0.375
+   ]
+  },
+  "YM_Bark_V2": "가로 1m, 세로 2m",
+  "YM_Soil_V2": "1m"
+ }
+}

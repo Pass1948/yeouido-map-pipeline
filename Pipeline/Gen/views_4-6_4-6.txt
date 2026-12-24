@@ -1,0 +1,7 @@
+street 8 41.7 40
+cross 128 122 40
+belt 85 21 40
+ramp 30 -73 40
+bridge -33 1 40
+trail -118 98 40
+all 0 0 330
