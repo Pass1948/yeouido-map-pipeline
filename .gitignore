@@ -4,3 +4,6 @@ Maps/*/Gen/
 Maps/*/plan.png
 Maps/*/grid.png
 !Maps/example/*.png
+Basic/maps/*
+!Basic/maps/example/
+Basic/maps/example/out/
