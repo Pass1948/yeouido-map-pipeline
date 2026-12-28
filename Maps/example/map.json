@@ -1,0 +1,49 @@
+{
+ "plan": "plan.png",
+ "extract": "shapes",
+ "unity_out": "Assets/Modeler/YeouidoMap/Pipeline/example/",
+ "m_per_px": 1.0,
+ "tile_m": 120,
+ "origin_px": [
+  60,
+  55
+ ],
+ "margin_m": 45,
+ "seed": 2,
+ "view": {
+  "pitch": 50,
+  "tree_h": 6.0,
+  "cam_m": [
+   57,
+   48
+  ]
+ },
+ "types": {
+  "office": {
+   "H": 3.4,
+   "floors": [
+    6,
+    8
+   ],
+   "hides": 6
+  },
+  "stone": {
+   "H": 3.0,
+   "floors": [
+    13,
+    16
+   ],
+   "hides": 10
+  },
+  "brown": {
+   "H": 3.0,
+   "floors": [
+    10,
+    14
+   ],
+   "hides": 10
+  }
+ },
+ "forest_m2_per_tree": 34,
+ "nt": 2
+}

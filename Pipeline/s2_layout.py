@@ -1,11 +1,11 @@
 """2~3단계: 색칠 지도 → 칸 배치 layout_X_Y.json. seg_fixed.png(사람이 고친 것)가 있으면 그것을 쓴다.
 좌표: 칸 가운데가 원점, x=오른쪽, y=위(북), 단위 m"""
-import cv2,numpy as np,json,sys,os,math,random
-from s1_extract import W,C,F,G,COL
+import cv2,numpy as np,json,sys,os,math,random,shutil
+from s1_extract import MD,C,F,G,COL
 (TX,TX1),(TY,TY1)=[(int(q.split('-')[0]),int(q.split('-')[-1])) for q in sys.argv[1].split(',')];NT=TX1-TX+1;assert NT==TY1-TY+1,'정사각형 구역만';NM=sys.argv[1].replace(',','_');K=4;S=C['m_per_px'];tan=math.tan(math.radians(C['view']['pitch']))
 cx=C['origin_px'][0]+(TX+NT/2)*C['tile_m']/S;cy=C['origin_px'][1]+(TY+NT/2)*C['tile_m']/S;R=C['tile_m']*NT/2+C['margin_m']
 W2=lambda p:[round((p[0]-cx)*S,3),round((cy-p[1])*S,3)]
-src=G+('seg_fixed.png' if os.path.exists(G+'seg_fixed.png') else 'seg.png');seg=cv2.imread(src).astype(int)
+src=MD+'seg_fixed.png' if os.path.exists(MD+'seg_fixed.png') else G+'seg.png';seg=cv2.imread(src).astype(int)
 names=list(COL);D=np.stack([((seg-np.array(COL[n]))**2).sum(2) for n in names],-1);lab=D.argmin(-1)
 far=(D.min(-1)>900).sum()
 if far>50:print('경고: 정해진 색이 아닌 픽셀',far,'개 → 가장 가까운 색으로 처리')
@@ -15,7 +15,7 @@ for k in('path','road'): # 보행교가 덮은 자리의 길을 잇는다
     for e in F[k]:cv2.polylines(t,[np.int32(e['p'])],False,1,e['w'])
     M[k]=M[k]|((t>0)&M['deck'])
 r=R/S;x0,y0,x1,y1=int(cx-r),int(cy-r),int(cx+r),int(cy+r);assert x0>=8 and y0>=8 and x1<seg.shape[1]-8 and y1<seg.shape[0]-8,'칸이 도면 밖'
-assert not M['water'][y0:y1,x0:x1].any(),'물이 있는 칸은 아직 만들지 못한다' # shortcut: 물가 칸 미지원, 강변 칸을 만들 때 추가
+assert not M['water'][y0:y1,x0:x1].any(),'물이 있는 칸은 아직 만들지 못한다: 물 없는 칸을 고르거나 fixes.json 에서 그 자리를 park 로 칠한다' # shortcut: 물가 칸 미지원, 강변 칸을 만들 때 추가
 dl=lambda m,k:cv2.dilate(m.astype(np.uint8),cv2.getStructuringElement(2,(k,k)))>0
 def smooth(m,sg):
     """계단진 경계를 매끈하게: 넓게 잘라 4배로 키우고 흐린 뒤 반으로 자른다"""
@@ -104,7 +104,7 @@ for i in range(1,n):
         ux,uy=B[0]-A[0],B[1]-A[1];L=math.hypot(ux,uy);nx,ny=-uy/L,ux/L;sd=1 if (m[0]-A[0])*nx+(m[1]-A[1])*ny>0 else -1;P=clip(P,(A[0]+nx*sd*13.2,A[1]+ny*sd*13.2),(nx*sd,ny*sd))
     # 산책로·옆길 가까이 있는 건물도 길 폭만큼 물린다
     for gi in GR[1:]:
-        w=dict(path=4.,street=9.)[KD[gi]]
+        w=dict(road=13.2,path=4.,street=9.)[KD[gi]]
         for A,B in zip(route[gi],route[gi][1:]):
             if len(P)<3 or sdist(P,A,B)>w:continue
             ux,uy=B[0]-A[0],B[1]-A[1];L=math.hypot(ux,uy);nx,ny=-uy/L,ux/L;sd=1 if (m[0]-A[0])*nx+(m[1]-A[1])*ny>0 else -1;P=clip(P,(A[0]+nx*sd*w,A[1]+ny*sd*w),(nx*sd,ny*sd))
@@ -209,6 +209,11 @@ O['trees']=[t for t in O['trees'] if all(math.dist(t['p'],q['p'][:2])>(3.8 if 'S
 # 검사
 json.dump(O,open(G+'layout_%s.json'%NM,'w',encoding='utf8'),ensure_ascii=False)
 print('입력',O['source'],'건물',[(b['id'],b['type'],b['floors'],b['cap_m'],b['area'],len(b['poly']),b['inside']) for b in O['buildings']]);print('겹친 건물',ov,'나무 도면',drawn,'추가',len(TR)-drawn,'이동로 때문에 뺌',skip,'덤불',len(O['shrubs']),'소품',len(O['props']))
+# 확인 화면 자리: 맵 폴더에 views_<칸>.txt 가 있으면 그것, 없으면 전체 + 이동로를 따라 고르게 5곳
+if os.path.exists(MD+'views_%s.txt'%NM):shutil.copy(MD+'views_%s.txt'%NM,G)
+else:
+    z=[p for i in GR for p in RP[i] if max(map(abs,p))<O['half']-4]
+    with open(G+'views_%s.txt'%NM,'w') as f:f.write('all 0 0 %d\n'%(110*NT)+''.join('v%d %.1f %.1f 40\n'%(i,*z[int(len(z)*(i+.5)/5)]) for i in range(5)))
 # 확인 그림
 v=np.full((int(2*R*4),)*2+(3,),255,np.uint8);T=lambda P:np.int32([[(p[0]+R)*4,(R-p[1])*4] for p in P])
 v[:]=(110,100,95)

@@ -1,5 +1,7 @@
 {
- "plan": "Inputs/4_plan.png",
+ "plan": "plan.png",
+ "extract": "gray_plan",
+ "unity_out": "Assets/Modeler/YeouidoMap/Pipeline/",
  "m_per_px": 1.0,
  "tile_m": 120,
  "origin_px": [
@@ -8,7 +10,6 @@
  ],
  "margin_m": 45,
  "seed": 2,
- "out": "Pipeline/Gen",
  "view": {
   "pitch": 50,
   "tree_h": 6.0,

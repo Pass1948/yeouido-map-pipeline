@@ -1,6 +1,6 @@
 """모퉁이 텍스처 생성 (host python + numpy). 구운 빛 없음, 약한 색 변화만. usage: python b_tex.py [이름 ...]"""
 import numpy as np, zlib, struct, sys, os
-OUT='C:/Users/user/Documents/YeouidoMap_Work/Export/Textures/'
+OUT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))).replace('\\','/')+'/Export/Textures/'
 def save(name,a):
     a=np.clip(a,0,1);b=(a*255+.5).astype(np.uint8);h,w,c=b.shape
     raw=np.concatenate([np.zeros((h,1),np.uint8),b.reshape(h,w*c)],1).tobytes()

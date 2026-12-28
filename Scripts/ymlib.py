@@ -1,7 +1,7 @@
 import bpy,bmesh,math,numpy as np,sys,os
 from mathutils import Vector,Matrix,Euler
 from mathutils.bvhtree import BVHTree
-W='C:/Users/user/Documents/YeouidoMap_Work/';TEX=W+'Export/Textures/'
+W=os.path.dirname(os.path.dirname(os.path.abspath(__file__))).replace('\\','/')+'/';TEX=W+'Export/Textures/'
 sys.path.insert(0,W+'Scripts')
 from b_tex import PAL
 SW={n:i for i,(n,c) in enumerate(PAL)}

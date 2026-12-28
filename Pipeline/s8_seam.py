@@ -1,7 +1,7 @@
 """칸 이음매 검사(Blender): 바닥 조각을 모두 합쳐 5번 이음선을 따라 0.25m마다 위에서 쏜다. 바닥이 없거나 이음선 양옆 1cm에서 높이가 끊기면 센다. 경계석 등 원래 있는 단차는 같은 물체 안의 모서리이므로 '물체가 바뀌는 자리의 단차'만 본다"""
 import bpy,sys,json
 from mathutils import Vector;from mathutils.bvhtree import BVHTree
-W='C:/Users/user/Documents/YeouidoMap_Work/Pipeline/Gen/';T=sys.argv[sys.argv.index('--')+1];L=json.load(open(W+'layout_%s.json'%T,encoding='utf8'))
+import os;W=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/Maps/'+os.environ['YM_MAP']+'/Gen/';T=sys.argv[sys.argv.index('--')+1];L=json.load(open(W+'layout_%s.json'%T,encoding='utf8'))
 bpy.ops.wm.open_mainfile(filepath=W+'YP_%s_p0.blend'%T);V=[];F=[];cnt={}
 for o in bpy.data.objects:
     n=o.name
@@ -20,5 +20,5 @@ g=int(2*(R-1));m2=sum(f(-R+1+i,-R+1+j) is None for i in range(g) for j in range(
 def ar(loops):return sum(sum(l[i-1][0]*l[i][1]-l[i][0]*l[i-1][1] for i in range(len(l)))/2 for l in loops)
 def got(key,z,mt=None):return sum(p.area for o in bpy.data.objects if key in o.name for p in o.data.polygons if p.normal.z>.99 and abs(p.center.z-z)<.003 and (mt is None or o.data.materials[p.material_index].name==mt))
 for k,key,z,mt in(('raised','_Pave_',.15,'YM_Plaza_V2'),('walk','_Pave_',.165,'YM_Walk_V2'),('park','_Park_',.20,'YM_2B_Ground'),('path','_Park_',.225,'YM_2B_Ground')):
-    a,b=sum(ar(x) for x in L[k]),got(key,z,mt);print('SEAM',k,'설계',round(a,1),'생성',round(b,1),'차이%',round(abs(a-b)/a*100,3))
+    a,b=sum(ar(x) for x in L[k]),got(key,z,mt);print('SEAM',k,'설계',round(a,1),'생성',round(b,1),'차이%',round(abs(a-b)/max(a,1)*100,3))
 print('SEAM 이음선 표본',tot,'바닥 없음',miss,'| 전체 1m 격자',g*g,'바닥 없음',m2)

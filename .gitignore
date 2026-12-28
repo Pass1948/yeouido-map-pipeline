@@ -1,4 +1,6 @@
 __pycache__/
-Inputs/
-Pipeline/Gen/*
-!Pipeline/Gen/views_*.txt
+Export/Textures/
+Maps/*/Gen/
+Maps/*/plan.png
+Maps/*/grid.png
+!Maps/example/*.png

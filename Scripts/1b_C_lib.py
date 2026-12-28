@@ -1,5 +1,5 @@
 """담당 C 공용: a2_lib 에 YM_C_Kit / YM_C_Glass 를 더한다. importlib.import_module('1b_C_lib')"""
-import sys,inspect,random;sys.path.insert(0,'C:/Users/user/Documents/YeouidoMap_Work/Scripts')
+import sys,os,inspect,random;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from a2_lib import *;import a2_door as AD
 from a2_door import frame4,glassq
 KL=json.load(open(W+'Export/1B_C_kit_layout.json',encoding='utf8'));SY,TY,KH=KL['signs_y'],KL['train_y'],4096

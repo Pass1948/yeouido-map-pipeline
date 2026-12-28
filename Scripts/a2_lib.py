@@ -1,5 +1,5 @@
 """A2 모델 도구: ymlib(MB)에 재질판 상자와 새 재질을 더한다"""
-import sys;sys.path.insert(0,'C:/Users/user/Documents/YeouidoMap_Work/Scripts')
+import sys,os;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from ymlib import *
 import json
 from mathutils import noise as mn

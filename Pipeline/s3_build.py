@@ -1,8 +1,8 @@
-"""4단계: layout_X_Y.json → 칸 FBX. blender -b --factory-startup -P s3_build.py -- 5,5   (맵 02 부품 2_C_lib 재사용, 항상 탑뷰 거리라 중간 단계(lod 1)만 만든다)"""
-import sys,os,json,math,random,importlib;W_='C:/Users/user/Documents/YeouidoMap_Work/';sys.path.insert(0,W_+'Scripts')
+"""4단계: layout_X_Y.json → 칸 FBX. blender -b --factory-startup -P s3_build.py -- 5,5 (환경 변수 YM_MAP=맵 이름)   (맵 02 부품 2_C_lib 재사용, 항상 탑뷰 거리라 중간 단계(lod 1)만 만든다)"""
+import sys,os,json,math,random,importlib;W_=os.path.dirname(os.path.dirname(os.path.abspath(__file__))).replace('\\','/')+'/';M_=W_+'Maps/'+os.environ['YM_MAP']+'/';G_=M_+'Gen';sys.path.insert(0,W_+'Scripts')
 _l=importlib.import_module('2_C_lib');globals().update({k:v for k,v in _l.__dict__.items() if not k.startswith('__')});PT=importlib.import_module('1b_C_parts')
 from mathutils.geometry import tessellate_polygon
-C=json.load(open(W_+'Pipeline/map.json'));A_=sys.argv[sys.argv.index('--')+1:];T_='_'.join(A_[0].split(','));PI,PN=map(int,(A_[1] if len(A_)>1 else '0/1').split('/'));L_=json.load(open(W_+C['out']+'/layout_%s.json'%T_,encoding='utf8'));R_=L_['R']
+C=json.load(open(M_+'map.json',encoding='utf8'));A_=sys.argv[sys.argv.index('--')+1:];T_='_'.join(A_[0].split(','));PI,PN=map(int,(A_[1] if len(A_)>1 else '0/1').split('/'));L_=json.load(open(G_+'/layout_%s.json'%T_,encoding='utf8'));R_=L_['R']
 for n in('YM_2B_Ground','YM_Plaza_V2','YM_Walk_V2','YM_Road_V2','YM_Curb_V2','YM_Tactile_V2'):MATS.setdefault(n,dict(tex=n))
 UP=[(0,0,1)];OBS=[];rep={}
 def tris(loops):
@@ -215,8 +215,8 @@ s=bpy.context.scene
 for o in list(bpy.data.objects):
     if o not in OBS:bpy.data.objects.remove(o)
 for o in OBS:s.collection.objects.link(o)
-bpy.ops.object.select_all(action='DESELECT');[o.select_set(True) for o in OBS];bpy.context.view_layer.objects.active=OBS[0]
-bpy.ops.export_scene.fbx(filepath=W_+C['out']+'/YP_%s_p%d.fbx'%(T_,PI),use_selection=True,object_types={'MESH'},axis_forward='Z',axis_up='Y',apply_unit_scale=True,apply_scale_options='FBX_SCALE_ALL',bake_space_transform=True,use_mesh_modifiers=False,mesh_smooth_type='OFF',colors_type='SRGB',use_tspace=False,add_leaf_bones=False,bake_anim=False,path_mode='STRIP')
-bpy.ops.wm.save_as_mainfile(filepath=W_+C['out']+'/YP_%s_p%d.blend'%(T_,PI),compress=True)
-json.dump(dict(trees=L_['trees'] if PI==0 else [],props=(L_['props'] if PI==0 else [])+[q for d in dk for q in d['props']],shrubs=[dict(p=[x,y,Zg],s=a,rot=r) for x,y,a,r in (L_['shrubs'] if PI==0 else [])]+[dict(p=[x,y,z],s=a,rot=i*77%360) for i,(x,y,z,a) in enumerate(gd)],decks=dk,shadow_boxes=SB,z=dict(park=Zg,pave=Zp)),open(W_+C['out']+'/place_%s_p%d.json'%(T_,PI),'w'))
+bpy.ops.object.select_all(action='DESELECT');[o.select_set(True) for o in OBS];bpy.context.view_layer.objects.active=OBS[0] if OBS else None
+if OBS:bpy.ops.export_scene.fbx(filepath=G_+'/YP_%s_p%d.fbx'%(T_,PI),use_selection=True,object_types={'MESH'},axis_forward='Z',axis_up='Y',apply_unit_scale=True,apply_scale_options='FBX_SCALE_ALL',bake_space_transform=True,use_mesh_modifiers=False,mesh_smooth_type='OFF',colors_type='SRGB',use_tspace=False,add_leaf_bones=False,bake_anim=False,path_mode='STRIP')
+bpy.ops.wm.save_as_mainfile(filepath=G_+'/YP_%s_p%d.blend'%(T_,PI),compress=True)
+json.dump(dict(trees=L_['trees'] if PI==0 else [],props=(L_['props'] if PI==0 else [])+[q for d in dk for q in d['props']],shrubs=[dict(p=[x,y,Zg],s=a,rot=r) for x,y,a,r in (L_['shrubs'] if PI==0 else [])]+[dict(p=[x,y,z],s=a,rot=i*77%360) for i,(x,y,z,a) in enumerate(gd)],decks=dk,shadow_boxes=SB,z=dict(park=Zg,pave=Zp)),open(G_+'/place_%s_p%d.json'%(T_,PI),'w'))
 print('MOD 삼각형',sum(rep.values()),len(rep),'개');print('MOD 재질',sorted({x.name for o in OBS for x in o.data.materials}));print('MOD 불량',len(bad),bad[:5]);print('MOD 벽돌 후보',[k for k in ST if 'brick' in k],STY['brown'][0]['wall'])

@@ -1,8 +1,9 @@
 """1단계: 도면 → 색칠 지도(seg.png) + 대조 그림(overlay.png) + 나무 점(trees.json)
 사람이 고친 seg_fixed.png 는 절대 쓰지 않는다(읽기는 2단계가 한다)."""
 import cv2,numpy as np,json,sys,os
+from new_map import grid
 W=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'
-C=json.load(open(W+'Pipeline/map.json',encoding='utf8'));F=json.load(open(W+'Pipeline/fixes.json',encoding='utf8'));G=W+C['out']+'/';os.makedirs(G,exist_ok=True)
+MD=W+'Maps/'+os.environ['YM_MAP']+'/';C=json.load(open(MD+'map.json',encoding='utf8'));F=json.load(open(MD+'fixes.json',encoding='utf8'));G=MD+'Gen/';os.makedirs(G,exist_ok=True)
 # 색(BGR): 그림판에서 그대로 찍어 쓰는 단색
 COL=dict(water=(200,150,70),road=(90,90,90),building=(60,130,240),park=(90,190,120),paved=(190,215,230),bridge=(200,80,160),deck=(60,60,150),path=(120,180,225))
 def E(k):return cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(k,k))
@@ -11,8 +12,37 @@ def cl(m,k):return cv2.morphologyEx(m.astype(np.uint8),cv2.MORPH_CLOSE,E(k))>0
 def dens(m,k):return cv2.blur(m.astype(np.float32),(k,k))
 def big(m,a):
     n,l,s,_=cv2.connectedComponentsWithStats(m.astype(np.uint8),connectivity=4);k=s[:,4]>=a;k[0]=False;return k[l]
+def check():
+    """fixes.json 이 뒷단계의 전제를 지키는지. 틀리면 무엇을 고칠지 알려 주고 멈춘다"""
+    e=[];r=F['route'];ln=lambda p:sum(np.hypot(*(np.subtract(a,b))) for a,b in zip(p,p[1:]))
+    if C['m_per_px']!=1:e.append('m_per_px 는 1 이어야 한다: new_map.py 로 이미지를 다시 맞춘다')
+    if not r or r[0]['kind']!='road' or len(r[0]['p'])<3:e.append('route[0] 은 kind=road 이고 점이 3개 이상이어야 한다(가장 큰 길)')
+    e+=['route[%d] kind 는 road/street/path/deck 중 하나'%i for i,l in enumerate(r) if l['kind'] not in('road','street','path','deck')]
+    e+=['route[%d] 점이 2개 미만이거나 같은 점이 이어진다'%i for i,l in enumerate(r) if len(l['p'])<2 or any(a==b for a,b in zip(l['p'],l['p'][1:]))]
+    e+=['deck[%d] 은 점 4개, 길이 130 이상이어야 오르내릴 수 있다'%i for i,q in enumerate(F['deck']) if len(q)!=4 or ln([np.add(q[0],q[1])/2,np.add(q[2],q[3])/2])<130]
+    if len(F['deck'])!=sum(l['kind']=='deck' for l in r):e.append('deck 마다 route 에 kind=deck 인 가운데선이 하나씩 있어야 한다')
+    if e:sys.exit('fixes.json 고칠 것:\n- '+'\n- '.join(e))
+def save(seg,im,T,bm):
+    json.dump(T,open(G+'trees.json','w'));cv2.imwrite(G+'seg.png',seg);o=cv2.addWeighted(im,.55,seg,.45,0)
+    for p in cv2.findContours(bm,0,2)[0]:cv2.drawContours(o,[p],-1,(0,60,220),1)
+    for x,y,r in T:cv2.circle(o,(int(x),int(y)),max(2,int(r)),(0,110,0),1)
+    for l in F['route']:cv2.polylines(o,[np.int32(l['p'])],False,(0,0,255),1)
+    cv2.imwrite(G+'overlay.png',grid(o,C))
+def shapes():
+    """어떤 이미지든: fixes.json 에 적은 도형만으로 색칠 지도를 만든다. 뒤에 칠한 것이 위로 온다"""
+    im=cv2.imread(MD+C['plan']);seg=np.zeros_like(im);seg[:]=COL['paved'];bm=np.zeros(im.shape[:2],np.uint8)
+    for k in('park','water'):
+        for p in F[k]:cv2.fillPoly(seg,[np.int32(p)],COL[k])
+    for k in('path','road'):
+        for e in F[k]:cv2.polylines(seg,[np.int32(e['p'])],False,COL[k],e['w'])
+    for p in F['deck']:cv2.fillPoly(seg,[np.int32(p)],COL['deck'])
+    for i,p in enumerate(F['building']):
+        t=np.zeros_like(bm);cv2.fillPoly(t,[np.int32(p)],1);hit=(t>0)&(seg==COL['road']).all(2)
+        if hit.sum()>.1*t.sum():print('경고: building[%d] 이 도로와 %d%% 겹친다'%(i,100*hit.sum()/t.sum()))
+        t[(cv2.dilate(bm,np.ones((3,3),np.uint8))>0)|hit]=0;bm|=t # 붙은 건물 사이 1px 틈 = 따로 된 동
+    seg[bm>0]=COL['building'];T=[[float(v) for v in t] for t in F['tree']];save(seg,im,T,bm);print('건물',len(F['building']),'나무',len(T),'이동로',len(F['route']))
 def run():
-    im=cv2.imread(W+C['plan']);g=cv2.cvtColor(im,6);H,Wd=g.shape
+    im=cv2.imread(MD+C['plan']);g=cv2.cvtColor(im,6);H,Wd=g.shape
     # 물: 테두리에서 이어지는 평평한 배경
     flat=(np.abs(cv2.medianBlur(g,5).astype(int)-224)<7)&(dens(np.abs(g.astype(int)-224)>10,7)<.12)
     n,l,_,_=cv2.connectedComponentsWithStats(flat.astype(np.uint8),connectivity=4)
@@ -75,12 +105,7 @@ def run():
     blob=cl(tm,7)&(bm==0)&island&~np.isin(cv2.cvtColor(seg,6),[cv2.cvtColor(np.uint8([[COL[k]]]),6)[0,0] for k in('water','deck','road','bridge')]);d=cv2.distanceTransform(blob.astype(np.uint8),2,5);d=cv2.GaussianBlur(d,(0,0),1.2)
     pkx=(d==cv2.dilate(d,E(13)))&(d>2.2);n,_,_,c=cv2.connectedComponentsWithStats(pkx.astype(np.uint8));T=[]
     for x,y in c[1:]:T.append([round(float(x),1),round(float(y),1),round(float(min(d[int(y),int(x)]*1.25+1.5,14)),1)])
-    json.dump(T,open(G+'trees.json','w'))
-    cv2.imwrite(G+'seg.png',seg)
-    o=cv2.addWeighted(im,.55,seg,.45,0)
-    for p in cv2.findContours(bm,0,2)[0]:cv2.drawContours(o,[p],-1,(0,60,220),1)
-    for x,y,r in T:cv2.circle(o,(int(x),int(y)),max(2,int(r)),(0,110,0),1)
-    cv2.imwrite(G+'overlay.png',cv2.resize(o,None,fx=1.5,fy=1.5,interpolation=3))
+    save(seg,im,T,bm)
     n=len(cv2.findContours(bm,0,2)[0]);rn=cv2.connectedComponentsWithStats((road&island).astype(np.uint8))[2][1:,4]
     print('건물',n,'나무',len(T),'도로 최대 덩어리 비율',round(rn.max()/rn.sum(),2),'섬 m2',int(island.sum()*C['m_per_px']**2))
-if __name__=='__main__':run()
+if __name__=='__main__':check();run() if C['extract']=='gray_plan' else shapes()
