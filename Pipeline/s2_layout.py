@@ -176,6 +176,9 @@ for i in GR:
             if l[int(q[1]),int(q[0])]!=home:miss.append((i,round(p[0]),round(p[1])))
 ends=[bool((l[max(0,int(q[1])-8):int(q[1])+8,max(0,int(q[0])-8):int(q[0])+8]==home).any()) for k in O['deck'] for q in(px(k['a']),px(k['b']))]
 print('걸을 수 있는 넓이',round((l==home).sum()/K/K),'m2, 떨어진 자리',[int(v/K/K) for v in sorted(st[1:,4])[::-1] if v>80*K*K][1:8],'이동로 끊김',len(miss),miss[:12],'보행교 끝 연결',ends)
+for i,ln in enumerate(route): # 구역 안 → 밖 → 안
+    io=[max(map(abs,p))<O['half']-2 for p,q in zip(ln,ln[1:]) for p in [(p[0]+(q[0]-p[0])*k/50,p[1]+(q[1]-p[1])*k/50) for k in range(51)]]
+    if sum(y and not x for x,y in zip([False]+io,io))>1:print('알림: route[%d] 은 걷는 구역 밖으로 나갔다 돌아온다 → 경계에서 막다른 길이 된다'%i)
 O['walkable_unreached']=loops((free>0)&(l!=home),.3,6)
 # 소품: 큰길·산책로를 따라 일정 간격. 가로등은 적게, 도로 칠·신호등은 없음(사용자 결정)
 O['props']=[];deg=math.degrees
@@ -213,7 +216,7 @@ print('입력',O['source'],'건물',[(b['id'],b['type'],b['floors'],b['cap_m'],b
 if os.path.exists(MD+'views_%s.txt'%NM):shutil.copy(MD+'views_%s.txt'%NM,G)
 else:
     z=[p for i in GR for p in RP[i] if max(map(abs,p))<O['half']-4]
-    with open(G+'views_%s.txt'%NM,'w') as f:f.write('all 0 0 %d\n'%(110*NT)+''.join('v%d %.1f %.1f 40\n'%(i,*z[int(len(z)*(i+.5)/5)]) for i in range(5)))
+    with open(G+'views_%s.txt'%NM,'w') as f:f.write('all 0 0 %d\n'%(1.9*R)+''.join('v%d %.1f %.1f 40\n'%(i,*z[int(len(z)*(i+.5)/5)]) for i in range(5)))
 # 확인 그림
 v=np.full((int(2*R*4),)*2+(3,),255,np.uint8);T=lambda P:np.int32([[(p[0]+R)*4,(R-p[1])*4] for p in P])
 v[:]=(110,100,95)

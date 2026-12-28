@@ -7,7 +7,7 @@ def grid(im,C):
     for v in range(0,max(H,W),50):
         for a,b,t in((P(v,0),P(v,H),P(v,0)),(P(0,v),P(W,v),P(0,v))):
             cv2.line(o,a,b,(120,120,120),1)
-            for c,w in(((255,)*3,4),((0,)*3,1)):cv2.putText(o,str(v),(t[0]+3,t[1]+13),0,.45,c,w,cv2.LINE_AA)
+            cv2.rectangle(o,t,(t[0]+32,t[1]+17),(255,255,255),-1);cv2.putText(o,str(v),(t[0]+3,t[1]+13),0,.45,(0,0,0),1,cv2.LINE_AA)
     if 'nt' in C:
         x,y=C['origin_px'];s=C['nt']*C['tile_m'];m=C['margin_m'];cv2.rectangle(o,P(x-m,y-m),P(x+s+m,y+s+m),(0,220,255),2);cv2.rectangle(o,P(x,y),P(x+s,y+s),(255,0,255),2)
     return o
